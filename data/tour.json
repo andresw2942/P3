@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "project_id": "8aafe301-44db-4063-8829-5e40842b6c82",
+  "title": "Cultura Plaza de los Ponchos",
+  "description": "",
+  "intro_audio": null,
+  "start_scene_id": "d90da6ce-bbfa-4051-92a8-7b83dd4c9600",
+  "scenes": [
+    {
+      "id": "d90da6ce-bbfa-4051-92a8-7b83dd4c9600",
+      "title": "Escena 1",
+      "description": "",
+      "panorama": "assets/panoramas/7356f896-40df-470f-a99f-7c30297fb65e.png",
+      "initial_view": {
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "zoom": 50.0
+      },
+      "narration_audio": null,
+      "hotspots": [
+        {
+          "id": "8135879b-bc8b-42a3-b8d3-d84453c3c593",
+          "hotspot_type": "information",
+          "title": "Nuevo hotspot",
+          "text": "aksjchakjsdhakjsdhkajshdas",
+          "yaw": 6.247326245685247,
+          "pitch": 0.34820459647855095,
+          "target_scene_id": null,
+          "image": null,
+          "audio": null,
+          "audio_voice": null,
+          "audio_rate": 0
+        },
+        {
+          "id": "5da0a4f1-c4fb-45b1-8b25-9bab6e40bf9a",
+          "hotspot_type": "audio",
+          "title": "Nuevo hotspot",
+          "text": "Aqui se puede encontrar un monton de cosas. ",
+          "yaw": 0.5627536736469619,
+          "pitch": 0.19107189458258356,
+          "target_scene_id": null,
+          "image": null,
+          "audio": "assets/audio/7fe945e8-6ab8-4aac-97ee-d6c1026a4258.wav",
+          "audio_voice": null,
+          "audio_rate": 0
+        }
+      ]
+    }
+  ]
+}

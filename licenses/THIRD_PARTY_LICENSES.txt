@@ -1,0 +1,9 @@
+# Avisos de terceros — runtime A-Frame
+
+## A-Frame 1.4.1
+
+Copyright © 2015-2023 A-Frame authors. Licencia MIT.
+
+A-Frame y sus dependencias de runtime se incluyen localmente en el paquete
+exportado. El recorrido no obtiene código desde una CDN y puede publicarse como
+contenido estático.

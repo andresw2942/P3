@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Recorrido VR Edu V3 — Calibración por ojo</title>
+    <link rel="stylesheet" href="dist/runtime.css" />
+    <script src="dist/aframe-1.4.1.min.js"></script>
+  </head>
+  <body>
+    <a-scene
+      id="vr-scene"
+      embedded
+      loading-screen="enabled: false"
+      vr-mode-ui="enabled: false; cardboardModeEnabled: true"
+      renderer="antialias: true; colorManagement: true"
+    >
+      <a-sky id="panorama" radius="5000" rotation="0 0 0" color="#ffffff"></a-sky>
+      <a-entity id="hotspots-root"></a-entity>
+      <a-entity id="camera-rig" position="0 0 0">
+        <a-camera id="tour-camera" position="0 0 0" fov="90" look-controls="enabled: true">
+          <a-entity id="vr-info-panel" position="0 -0.18 -2.25" visible="false">
+            <a-plane width="2.45" height="1.05" color="#07111f" opacity="0.94" material="shader: flat"></a-plane>
+            <a-text id="vr-info-title" value="" align="center" color="#5eead4" width="2.25" wrap-count="32" position="0 0.28 0.012"></a-text>
+            <a-text id="vr-info-text" value="" align="center" color="#ffffff" width="2.12" wrap-count="44" position="0 -0.06 0.012"></a-text>
+          </a-entity>
+          <a-entity
+            id="gaze-cursor"
+            position="0 0 -1"
+            geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.022"
+            material="color: white; shader: flat; opacity: 0.95"
+            cursor="enabled: false; fuse: true; fuseTimeout: 2000; rayOrigin: entity"
+            raycaster="objects: .vredu-hotspot; far: 20"
+            visible="false"
+            animation__fusing="property: scale; startEvents: fusing; from: 1 1 1; to: 0.25 0.25 0.25; dur: 2000"
+            animation__mouseleave="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 120"
+            animation__click="property: scale; startEvents: click; to: 1 1 1; dur: 80"
+          ></a-entity>
+        </a-camera>
+      </a-entity>
+      <a-entity
+        id="mouse-cursor"
+        cursor="enabled: true; rayOrigin: mouse; fuse: false"
+        raycaster="objects: .vredu-hotspot; far: 20"
+      ></a-entity>
+    </a-scene>
+
+    <section id="welcome" aria-live="polite">
+      <div class="welcome-card">
+        <small>VR EDU BUILDER V3 · CALIBRACIÓN POR OJO</small>
+        <h1 id="welcome-title">Recorrido 360°</h1>
+        <p id="welcome-text">Explora el recorrido a tu ritmo.</p>
+        <div class="welcome-actions">
+          <button id="intro-button" class="hidden" type="button">▶ Escuchar introducción</button>
+          <button id="begin-button" type="button">Comenzar recorrido</button>
+        </div>
+      </div>
+    </section>
+
+    <header id="runtime-bar" class="hidden">
+      <div id="scene-meta">
+        <strong id="scene-title"></strong>
+        <span id="scene-description"></span>
+      </div>
+      <div class="runtime-actions">
+        <button id="narration-button" class="hidden" type="button">▶ Narración</button>
+        <button id="calibration-button" type="button">⚙ Ajustar lentes</button>
+        <button id="vr-button" type="button">🥽 Modo VR</button>
+      </div>
+    </header>
+
+    <section id="calibration-panel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="calibration-title">
+      <div class="calibration-card">
+        <div class="calibration-heading">
+          <div>
+            <small>AJUSTE DIGITAL EXCLUSIVO PARA VR</small>
+            <h2 id="calibration-title">Acomodar imagen para cada lente</h2>
+          </div>
+          <button id="calibration-close" type="button" aria-label="Cerrar">✕</button>
+        </div>
+        <p>Configura el teléfono fuera del visor. Luego entra en Modo VR para comprobar el resultado. El ajuste físico del Cardboard sigue disponible.</p>
+        <div class="calibration-phone" aria-label="Previsualización de los dos ojos">
+          <div class="eye-preview"><img id="preview-left" alt="Vista del ojo izquierdo" /><i></i></div>
+          <div class="eye-preview"><img id="preview-right" alt="Vista del ojo derecho" /><i></i></div>
+        </div>
+        <div class="calibration-columns">
+          <fieldset>
+            <legend>Ojo izquierdo</legend>
+            <label>Horizontal <output id="left-x-value">0</output><input id="left-x" type="range" min="-12" max="12" value="0" /></label>
+            <label>Vertical <output id="left-y-value">0</output><input id="left-y" type="range" min="-12" max="12" value="0" /></label>
+            <label>Escala <output id="left-scale-value">100%</output><input id="left-scale" type="range" min="85" max="115" value="100" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Ojo derecho</legend>
+            <label>Horizontal <output id="right-x-value">0</output><input id="right-x" type="range" min="-12" max="12" value="0" /></label>
+            <label>Vertical <output id="right-y-value">0</output><input id="right-y" type="range" min="-12" max="12" value="0" /></label>
+            <label>Escala <output id="right-scale-value">100%</output><input id="right-scale" type="range" min="85" max="115" value="100" /></label>
+          </fieldset>
+        </div>
+        <div class="calibration-footer">
+          <span>Los ajustes se guardan solamente en este navegador.</span>
+          <button id="calibration-reset" type="button">Restablecer</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="hotspot-info" class="hidden" aria-live="polite">
+      <strong id="hotspot-info-title"></strong>
+      <span id="hotspot-info-text"></span>
+    </aside>
+    <div id="runtime-status" class="hidden" role="status"></div>
+    <button id="vr-exit-button" class="hidden" type="button">Salir de VR</button>
+
+    <script>window.VREDU_TOUR={"format_version":1,"project_id":"8aafe301-44db-4063-8829-5e40842b6c82","title":"Cultura Plaza de los Ponchos","description":"","intro_audio":null,"start_scene_id":"d90da6ce-bbfa-4051-92a8-7b83dd4c9600","scenes":[{"id":"d90da6ce-bbfa-4051-92a8-7b83dd4c9600","title":"Escena 1","description":"","panorama":"assets/panoramas/7356f896-40df-470f-a99f-7c30297fb65e.png","initial_view":{"yaw":0.0,"pitch":0.0,"zoom":50.0},"narration_audio":null,"hotspots":[{"id":"8135879b-bc8b-42a3-b8d3-d84453c3c593","hotspot_type":"information","title":"Nuevo hotspot","text":"aksjchakjsdhakjsdhkajshdas","yaw":6.247326245685247,"pitch":0.34820459647855095,"target_scene_id":null,"image":null,"audio":null,"audio_voice":null,"audio_rate":0},{"id":"5da0a4f1-c4fb-45b1-8b25-9bab6e40bf9a","hotspot_type":"audio","title":"Nuevo hotspot","text":"Aqui se puede encontrar un monton de cosas. ","yaw":0.5627536736469619,"pitch":0.19107189458258356,"target_scene_id":null,"image":null,"audio":"assets/audio/7fe945e8-6ab8-4aac-97ee-d6c1026a4258.wav","audio_voice":null,"audio_rate":0}]}]};</script>
+    <script src="dist/runtime.js"></script>
+  </body>
+</html>
